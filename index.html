@@ -11,21 +11,22 @@ html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 system-ui
 body{min-height:100vh;background:radial-gradient(1000px 500px at 12% -10%,rgba(29,78,216,.22),transparent 60%),radial-gradient(800px 400px at 100% 0%,rgba(56,189,248,.08),transparent 60%),var(--bg)}
 .wrap{max-width:1280px;margin:0 auto;padding:24px}
 svg.i{width:18px;height:18px;flex:none}
-.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(59,130,246,.12);color:var(--cyan);border:1px solid rgba(59,130,246,.25)}
+.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(59,130,246,.12);color:var(--cyan);border:1px solid rgba(59,130,246,.25)}
 .ic svg{width:18px;height:18px}
-
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 0 24px rgba(59,130,246,.35)}
 .logo svg{width:22px;height:22px}
 h1{font-size:18px;margin:0;font-weight:700}
 .sub{color:var(--mut);font-size:12px}
-.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:12px}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:12px}
 .pill{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s infinite}
 .dot.off{background:var(--crit);box-shadow:0 0 10px var(--crit);animation:none}
 @keyframes pulse{50%{opacity:.35}}
-
+.ctl{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.ctl:hover,.ctl:focus-visible{border-color:var(--blue);outline:0}
+input.ctl{width:170px;cursor:text}
 .health{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid rgba(34,197,94,.35);background:linear-gradient(90deg,rgba(34,197,94,.10),transparent 70%);margin-bottom:20px}
 .health .ic{color:var(--ok);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.12)}
 .health.warn{border-color:rgba(245,158,11,.4);background:linear-gradient(90deg,rgba(245,158,11,.12),transparent 70%)}
@@ -34,13 +35,11 @@ h1{font-size:18px;margin:0;font-weight:700}
 .health.crit .ic{color:var(--crit);border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12)}
 .health b{display:block;font-size:15px}
 .health span{color:var(--mut);font-size:13px}
-
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .span2{grid-column:span 2}
 .full{grid-column:1/-1}
 @media(max-width:700px){.span2{grid-column:auto}}
 .kpi{margin-bottom:16px}
-
 .card{position:relative;overflow:hidden;min-width:0;padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--card),var(--panel))}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:.7}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -54,6 +53,7 @@ h1{font-size:18px;margin:0;font-weight:700}
 .value{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 2px}
 .value small{font-size:14px;color:var(--mut);font-weight:500;margin-left:4px}
 .explain{color:var(--mut);font-size:12.5px;margin:6px 0 0}
+.stat{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums;min-height:18px}
 .bar{height:7px;margin:12px 0 4px;border-radius:4px;background:#172036;overflow:hidden}
 .bar>i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--blue2),var(--cyan));transition:width .5s ease}
 .bar>i.warn{background:linear-gradient(90deg,#b45309,var(--warn))}
@@ -64,16 +64,24 @@ h1{font-size:18px;margin:0;font-weight:700}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
 .row:last-child{border-bottom:0}
 .row .k{color:var(--mut)}
-.row .v{font-variant-numeric:tabular-nums;font-weight:600}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
 .net{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .net .value{font-size:24px}
 .dir{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px}
+.lv{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--cyan)}
+.lv.ok{background:var(--ok)}.lv.warn{background:var(--warn)}.lv.crit{background:var(--crit)}
+.cores{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 18px}
+.core{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.core .mini{flex:1;width:auto}
+.core b{color:var(--txt);width:42px;text-align:right;font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+th:hover{color:var(--txt)}
 td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 .mini{width:120px;height:6px;border-radius:3px;background:#172036;overflow:hidden}
 .mini>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--cyan))}
+.mini>i.warn{background:var(--warn)}.mini>i.crit{background:var(--crit)}
 .empty{color:var(--mut);font-size:13px;padding:6px 0;display:flex;gap:8px;align-items:center}
 .scale{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:28px;font-size:12px;color:var(--mut)}
 .scale span{display:flex;align-items:center;gap:6px}
@@ -103,6 +111,11 @@ footer{margin-top:14px;padding-top:18px;border-top:1px solid var(--line);display
       Allumé depuis <strong id="uptime" style="color:var(--txt)">—</strong>
     </div>
     <div class="pill" id="clock">—</div>
+    <div class="pill" id="lat" title="Temps de réponse de l'API">— ms</div>
+    <div class="pill">
+      <button class="ctl" id="pause" title="Suspendre ou reprendre la mise à jour">⏸ Pause</button>
+      <select class="ctl" id="every" aria-label="Fréquence de mise à jour"><option value="1000">1 s</option><option value="2000" selected>2 s</option><option value="5000">5 s</option><option value="10000">10 s</option></select>
+    </div>
   </div>
 </header>
 
@@ -111,141 +124,8 @@ footer{margin-top:14px;padding-top:18px;border-top:1px solid var(--line);display
   <div><b id="health-title">Analyse en cours…</b><span id="health-text">Lecture des capteurs du serveur.</span></div>
 </div>
 
-<!-- Indicateurs principaux -->
-<section class="grid kpi">
-  <div class="card">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
-        <div>Processeur<small id="cpu-cores">—</small></div></div>
-      <span class="badge" id="cpu-badge">—</span>
-    </div>
-    <div class="value" id="cpu">—</div>
-    <div class="bar"><i id="cpu-bar"></i></div>
-    <p class="explain">Part de la puissance du processeur utilisée en ce moment.</p>
-  </div>
-
-  <div class="card">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 7V4M11 7V4M15 7V4M7 17v3M11 17v3M15 17v3"/></svg></div>
-        <div>Mémoire (RAM)<small>Mémoire de travail</small></div></div>
-      <span class="badge" id="ram-badge">—</span>
-    </div>
-    <div class="value" id="ram">—</div>
-    <div class="bar"><i id="ram-bar"></i></div>
-    <p class="explain" id="ram-meta">—</p>
-  </div>
-
-  <div class="card">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
-        <div>Disque<small>Espace de stockage</small></div></div>
-      <span class="badge" id="disk-badge">—</span>
-    </div>
-    <div class="value" id="disk">—</div>
-    <div class="bar"><i id="disk-bar"></i></div>
-    <p class="explain" id="disk-meta">—</p>
-  </div>
-
-  <div class="card">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></div>
-        <div>Réseau<small>Trafic en direct</small></div></div>
-      <span class="badge info">Live</span>
-    </div>
-    <div class="net">
-      <div><div class="dir">↓ Reçu</div><div class="value" id="rx-kpi">—</div></div>
-      <div><div class="dir">↑ Envoyé</div><div class="value" id="tx-kpi">—</div></div>
-    </div>
-    <p class="explain">Débit actuel entre le serveur et Internet.</p>
-  </div>
-</section>
-
-<!-- Détails -->
-<section class="grid">
-  <div class="card span2">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-5 4 4 8-8"/></svg></div>
-        <div>Historique du processeur<small>Les 2 dernières minutes</small></div></div>
-      <span class="badge info" id="cpu-hist-now">—</span>
-    </div>
-    <svg class="spark" id="spark-cpu" viewBox="0 0 300 64" preserveAspectRatio="none"></svg>
-    <div class="legend">Plus la courbe est haute, plus le processeur travaille.</div>
-  </div>
-
-  <div class="card">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div>Charge moyenne<small>Tâches en attente</small></div></div>
-    </div>
-    <div class="row"><span class="k">Dernière minute</span><span class="v" id="load1">—</span></div>
-    <div class="row"><span class="k">5 dernières minutes</span><span class="v" id="load5">—</span></div>
-    <div class="row"><span class="k">15 dernières minutes</span><span class="v" id="load15">—</span></div>
-    <p class="explain">Une valeur inférieure au nombre de cœurs signifie que le serveur suit la charge.</p>
-  </div>
-
-  <div class="card">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg></div>
-        <div>Swap<small>Mémoire d'appoint sur disque</small></div></div>
-      <span class="badge" id="swap-badge">—</span>
-    </div>
-    <div class="row"><span class="k">Utilisé</span><span class="v" id="swap-used">—</span></div>
-    <div class="row"><span class="k">Total</span><span class="v" id="swap-total">—</span></div>
-    <div class="bar"><i id="swap-bar"></i></div>
-    <p class="explain">Servira quand la RAM est pleine. Beaucoup de swap = serveur ralenti.</p>
-  </div>
-
-  <div class="card">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></div>
-        <div>Détail du disque<small>Partition racine /</small></div></div>
-    </div>
-    <div class="row"><span class="k">Utilisé</span><span class="v" id="disk-used">—</span></div>
-    <div class="row"><span class="k">Libre</span><span class="v" id="disk-free">—</span></div>
-    <div class="row"><span class="k">Capacité totale</span><span class="v" id="disk-total">—</span></div>
-  </div>
-
-  <div class="card">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z"/></svg></div>
-        <div>Températures<small>Capteurs matériels</small></div></div>
-    </div>
-    <div id="temps"></div>
-  </div>
-
-  <div class="card span2">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></div>
-        <div>Trafic réseau<small>Historique et totaux</small></div></div>
-    </div>
-    <div class="net">
-      <div>
-        <div class="dir">↓ Reçu</div>
-        <svg class="spark" id="spark-rx" viewBox="0 0 300 64" preserveAspectRatio="none"></svg>
-      </div>
-      <div>
-        <div class="dir">↑ Envoyé</div>
-        <svg class="spark" id="spark-tx" viewBox="0 0 300 64" preserveAspectRatio="none"></svg>
-      </div>
-    </div>
-    <div class="meta" id="net-total" style="margin-top:10px">—</div>
-  </div>
-
-  <div id="gpus" style="display:contents"></div>
-
-  <div class="card full">
-    <div class="head">
-      <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
-        <div>Programmes les plus gourmands<small>Classés par mémoire utilisée</small></div></div>
-    </div>
-    <div style="overflow-x:auto">
-      <table>
-        <thead><tr><th>Programme</th><th>PID</th><th>Mémoire</th><th>Part de la RAM</th></tr></thead>
-        <tbody id="procs"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody>
-      </table>
-    </div>
-  </div>
-</section>
+<section class="grid kpi" id="kpi"></section>
+<section class="grid" id="main"></section>
 
 <div class="scale">
   <span><i style="background:var(--ok)"></i>Normal : moins de 60 %</span>
@@ -253,7 +133,7 @@ footer{margin-top:14px;padding-top:18px;border-top:1px solid var(--line);display
   <span><i style="background:var(--crit)"></i>Critique : plus de 85 %</span>
 </div>
 <footer>
-  <div>MISE À JOUR AUTOMATIQUE TOUTES LES 2 SECONDES</div>
+  <div id="foot">MISE À JOUR AUTOMATIQUE TOUTES LES 2 SECONDES</div>
   <div class="sig">Créé par <a href="https://github.com/DaSilva129" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.37.5 0 5.78 0 12.292c0 5.211 3.438 9.63 8.205 11.188.6.111.82-.254.82-.567 0-.28-.01-1.022-.015-2.005-3.338.711-4.042-1.582-4.042-1.582-.546-1.361-1.335-1.723-1.335-1.723-1.087-.731.084-.716.084-.716 1.205.082 1.838 1.215 1.838 1.215 1.07 1.803 2.809 1.282 3.495.981.108-.763.417-1.282.76-1.577-2.665-.295-5.466-1.309-5.466-5.827 0-1.287.465-2.339 1.235-3.164-.135-.298-.54-1.497.105-3.121 0 0 1.005-.316 3.3 1.209a11.5 11.5 0 0 1 3.003-.399c1.02.004 2.047.136 3.003.399 2.28-1.525 3.285-1.209 3.285-1.209.645 1.624.24 2.823.12 3.121.765.825 1.23 1.877 1.23 3.164 0 4.53-2.805 5.527-5.475 5.817.42.354.81 1.077.81 2.182 0 1.578-.015 2.846-.015 3.229 0 .309.21.678.825.56C20.565 21.917 24 17.495 24 12.292 24 5.78 18.627.5 12 .5z"/></svg>
     DaSilva129</a></div>
@@ -263,140 +143,147 @@ footer{margin-top:14px;padding-top:18px;border-top:1px solid var(--line);display
 
 <script>
 const $ = id => document.getElementById(id);
-const N = 60;
-const hist = { cpu: [], rx: [], tx: [] };
-
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bytes = b => {
-  const u = ['o','Ko','Mo','Go','To']; let v = Number(b) || 0, i = 0;
-  while (v >= 1024 && i < 4) { v /= 1024; i++; }
-  return v.toFixed(i ? 1 : 0) + ' ' + u[i];
-};
+const bytes = b => { const u = ['o','Ko','Mo','Go','To']; let v = Number(b) || 0, i = 0; while (v >= 1024 && i < 4) { v /= 1024; i++; } return v.toFixed(i ? 1 : 0) + ' ' + u[i]; };
 const rate = b => bytes(b) + '/s';
-const uptime = s => {
-  s = Math.floor(s);
-  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
-  return (d ? d + ' j ' : '') + h + ' h ' + String(m).padStart(2, '0') + ' min';
-};
+const uptime = s => { s = Math.floor(s); const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return (d ? d + ' j ' : '') + h + ' h ' + String(m).padStart(2, '0') + ' min'; };
 const level = v => v >= 85 ? 'crit' : v >= 60 ? 'warn' : 'ok';
+const cls = v => level(v) === 'ok' ? '' : level(v);
 const LABEL = { ok: 'Normal', warn: 'Élevé', crit: 'Critique' };
 const setBadge = (id, v) => { const el = $(id), l = level(v); el.className = 'badge ' + l; el.textContent = LABEL[l]; };
-const setBar = (id, v) => { const el = $(id), l = level(v); el.style.width = Math.min(v, 100) + '%'; el.className = l === 'ok' ? '' : l; };
-const push = (arr, v) => { arr.push(v); if (arr.length > N) arr.shift(); };
+const setBar = (id, v) => { const el = $(id); el.style.width = Math.min(v, 100) + '%'; el.className = cls(v); };
 
-function spark(id, arr) {
-  const svg = $(id), w = 300, h = 64;
-  if (arr.length < 2) { svg.innerHTML = ''; return; }
-  const max = Math.max(1, ...arr), step = w / (N - 1);
-  const pts = arr.map((v, i) => {
-    const x = (N - arr.length + i) * step, y = h - (v / max) * (h - 6) - 3;
-    return x.toFixed(1) + ',' + y.toFixed(1);
-  }).join(' ');
-  svg.innerHTML = `
-    <defs><linearGradient id="g-${id}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
-    </linearGradient></defs>
-    <polygon points="0,${h} ${pts} ${w},${h}" fill="url(#g-${id})"/>
+// ---------- Composants ----------
+const IC = {
+  cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  ram: '<rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 7V4M11 7V4M15 7V4M7 17v3M11 17v3M15 17v3"/>',
+  disk: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  net: '<path d="M4 9h13l-3-3M20 15H7l3 3"/>',
+  chart: '<path d="M3 17l5-5 4 4 8-8"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  temp: '<path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z"/>',
+  list: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  gpu: '<rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  srv: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+const card = (k, t, s, badge, body, c = '') => `<div class="card ${c}"><div class="head"><div class="title"><div class="ic">${svg(k)}</div><div>${t}<small>${s || ''}</small></div></div>${badge || ''}</div>${body}</div>`;
+const R = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+const row = (k, id) => R(k, `<span id="${id}">—</span>`);
+const kcard = (id, k, t, s, expl) => card(k, t, s, `<span class="badge" id="${id}-badge">—</span>`, `<div class="value" id="${id}">—</div><div class="bar"><i id="${id}-bar"></i></div><div class="stat" id="${id}-st"></div><p class="explain" id="${id}-meta">${expl || ''}</p>`);
+const SP = id => `<svg class="spark" id="${id}" viewBox="0 0 300 64" preserveAspectRatio="none"></svg>`;
+
+$('kpi').innerHTML =
+  kcard('cpu', 'cpu', 'Processeur', '<span id="cpu-cores">—</span>', 'Part de la puissance du processeur utilisée en ce moment.') +
+  kcard('ram', 'ram', 'Mémoire (RAM)', 'Mémoire de travail') +
+  kcard('disk', 'disk', 'Disque', 'Espace de stockage') +
+  card('net', 'Réseau', 'Trafic en direct', '<span class="badge info">Live</span>',
+    `<div class="net"><div><div class="dir">↓ Reçu</div><div class="value" id="rx-kpi">—</div></div><div><div class="dir">↑ Envoyé</div><div class="value" id="tx-kpi">—</div></div></div><div class="stat" id="net-st"></div><p class="explain">Débit actuel entre le serveur et Internet.</p>`);
+
+$('main').innerHTML =
+  card('chart', 'Historique du processeur', '<span class="hs"></span>', '<span class="badge info" id="cpu-hist-now">—</span>', SP('spark-cpu') + '<div class="legend">Plus la courbe est haute, plus le processeur travaille.</div>', 'span2') +
+  card('clock', 'Charge moyenne', 'Tâches en attente', '<span class="badge" id="load-badge">—</span>', row('Dernière minute', 'load1') + row('5 dernières minutes', 'load5') + row('15 dernières minutes', 'load15') + row('Charge par cœur', 'load-core') + '<p class="explain">Sous 1,00 par cœur, le serveur suit la charge.</p>') +
+  card('ram', 'Swap', `Mémoire d'appoint sur disque`, '<span class="badge" id="swap-badge">—</span>', row('Utilisé', 'swap-used') + row('Total', 'swap-total') + '<div class="bar"><i id="swap-bar"></i></div><p class="explain">Sert quand la RAM est pleine. Beaucoup de swap = serveur ralenti.</p>') +
+  card('ram', 'Historique de la mémoire', '<span class="hs"></span>', '<span class="badge info" id="ram-hist-now">—</span>', SP('spark-ram') + '<div class="legend">Part de la RAM utilisée (échelle de 0 à 100 %).</div>', 'span2') +
+  card('disk', 'Détail du disque', 'Partition racine /', '', row('Utilisé', 'disk-used') + row('Libre', 'disk-free') + row('Capacité totale', 'disk-total')) +
+  card('temp', 'Températures', 'Capteurs matériels', '', '<div id="temps"></div>') +
+  card('net', 'Trafic réseau', '<span class="hs"></span>', '', `<div class="net"><div><div class="dir">↓ Reçu</div>${SP('spark-rx')}</div><div><div class="dir">↑ Envoyé</div>${SP('spark-tx')}</div></div><div class="meta" id="net-total" style="margin-top:10px">—</div>`, 'span2') +
+  card('srv', 'Informations système', 'Identité et état du serveur', '', '<div id="sys"></div>') +
+  '<div id="gpus" style="display:contents"></div><div id="extra" style="display:contents"></div>' +
+  card('info', 'Journal des événements', `Changements d'état depuis l'ouverture de la page`, '', '<div id="ev"></div>', 'span2') +
+  card('list', 'Programmes les plus gourmands', 'Clique sur une colonne pour trier', '<input class="ctl" id="filter" placeholder="Filtrer…" aria-label="Filtrer les programmes">',
+    '<div style="overflow-x:auto"><table><thead><tr id="ph"></tr></thead><tbody id="procs"></tbody></table></div><div class="meta" id="pcount" style="margin-top:8px"></div>', 'full');
+
+// ---------- Historique, stats de session, journal ----------
+const N = 60, hist = { cpu: [], ram: [], rx: [], tx: [] };
+const push = (a, v) => { a.push(v); if (a.length > N) a.shift(); };
+const S = {};
+const track = (k, v) => { const s = S[k] || (S[k] = { n: 0, sum: 0, min: Infinity, max: -Infinity }); s.n++; s.sum += v; s.min = Math.min(s.min, v); s.max = Math.max(s.max, v); return s; };
+const pct = s => `Min ${s.min.toFixed(0)} % · Moy ${(s.sum / s.n).toFixed(0)} % · Max ${s.max.toFixed(0)} %`;
+const evs = [], LV = {};
+function log(msg, l) {
+  evs.unshift({ t: new Date().toLocaleTimeString('fr-FR'), m: msg, l }); if (evs.length > 12) evs.pop();
+  $('ev').innerHTML = evs.map(e => `<div class="row"><span><i class="lv ${e.l}"></i>${esc(e.m)}</span><span class="k">${e.t}</span></div>`).join('');
+}
+function watch(n, v) { const l = level(v); if (LV[n] && LV[n] !== l) log(`${n} : ${LABEL[LV[n]]} → ${LABEL[l]} (${v.toFixed(0)} %)`, l); LV[n] = l; }
+
+function spark(id, arr, fm) {
+  const el = $(id), w = 300, h = 64;
+  if (arr.length < 2) { el.innerHTML = ''; return; }
+  const max = fm || Math.max(1, ...arr), step = w / (N - 1), x0 = ((N - arr.length) * step).toFixed(1);
+  const pts = arr.map((v, i) => ((N - arr.length + i) * step).toFixed(1) + ',' + (h - v / max * (h - 6) - 3).toFixed(1)).join(' ');
+  el.innerHTML = `<defs><linearGradient id="g-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+    <line x1="0" x2="${w}" y1="${h / 2}" y2="${h / 2}" stroke="#1e293b" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+    <polygon points="${x0},${h} ${pts} ${w},${h}" fill="url(#g-${id})"/>
     <polyline points="${pts}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
 }
 
-function gpuCards(gpus) {
-  if (!gpus || !gpus.length) return '';
-  return gpus.map(g => {
-    const vramPct = g.mem_total ? 100 * g.mem_used / g.mem_total : 0;
-    return `
-    <div class="card">
-      <div class="head">
-        <div class="title"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/></svg></div>
-          <div>Carte graphique<small>${esc(g.name)}</small></div></div>
-        <span class="badge ${level(g.util)}">${LABEL[level(g.util)]}</span>
-      </div>
-      <div class="value">${g.util.toFixed(0)}<small>%</small></div>
-      <div class="bar"><i class="${level(g.util) === 'ok' ? '' : level(g.util)}" style="width:${Math.min(g.util,100)}%"></i></div>
-      <div class="row" style="margin-top:8px"><span class="k">Mémoire vidéo (VRAM)</span><span class="v">${g.mem_used.toFixed(0)} / ${g.mem_total.toFixed(0)} Mo (${vramPct.toFixed(0)} %)</span></div>
-      <div class="row"><span class="k">Température</span><span class="v">${g.temp.toFixed(0)} °C</span></div>
-    </div>`;
-  }).join('');
-}
-
+// ---------- Affichage principal ----------
 function render(d) {
-  $('host').textContent = d.hostname;
-  $('os').textContent = d.os;
+  $('host').textContent = d.hostname; $('os').textContent = d.os;
   $('uptime').textContent = uptime(d.uptime_s);
   $('clock').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR');
 
-  // Processeur
-  const c = d.cpu.percent;
-  $('cpu-cores').textContent = d.cpu.count + ' cœurs';
-  $('cpu').innerHTML = c.toFixed(1) + '<small>%</small>';
-  setBar('cpu-bar', c); setBadge('cpu-badge', c);
-  push(hist.cpu, c); spark('spark-cpu', hist.cpu);
-  $('cpu-hist-now').textContent = c.toFixed(0) + ' % en ce moment';
-  $('load1').textContent = d.cpu.load[0].toFixed(2);
-  $('load5').textContent = d.cpu.load[1].toFixed(2);
-  $('load15').textContent = d.cpu.load[2].toFixed(2);
+  const c = d.cpu.percent, r = d.ram.percent, s = d.swap.percent, k = d.disk.percent, ld = d.cpu.load, cores = d.cpu.count, per = ld[0] / cores;
+  $('cpu-cores').textContent = cores + ' cœurs';
+  $('cpu').innerHTML = c.toFixed(1) + '<small>%</small>'; setBar('cpu-bar', c); setBadge('cpu-badge', c);
+  $('cpu-st').textContent = pct(track('cpu', c));
+  push(hist.cpu, c); spark('spark-cpu', hist.cpu); $('cpu-hist-now').textContent = c.toFixed(0) + ' % en ce moment';
+  ['load1', 'load5', 'load15'].forEach((id, i) => $(id).textContent = ld[i].toFixed(2));
+  $('load-core').textContent = per.toFixed(2); setBadge('load-badge', per * 100);
 
-  // RAM
-  const r = d.ram.percent;
-  $('ram').innerHTML = r.toFixed(1) + '<small>%</small>';
-  setBar('ram-bar', r); setBadge('ram-badge', r);
-  $('ram-meta').textContent = `${bytes(d.ram.used)} utilisés sur ${bytes(d.ram.total)} · ${bytes(d.ram.total - d.ram.used)} disponibles`;
+  $('ram').innerHTML = r.toFixed(1) + '<small>%</small>'; setBar('ram-bar', r); setBadge('ram-badge', r);
+  const av = d.ram.available ?? d.ram.total - d.ram.used;
+  $('ram-meta').textContent = `${bytes(d.ram.used)} utilisés sur ${bytes(d.ram.total)} · ${bytes(av)} disponibles`;
+  $('ram-st').textContent = pct(track('ram', r));
+  push(hist.ram, r); spark('spark-ram', hist.ram, 100); $('ram-hist-now').textContent = r.toFixed(0) + ' % en ce moment';
 
-  // Swap
-  const s = d.swap.percent;
   $('swap-used').textContent = bytes(d.swap.used) + ' (' + s.toFixed(0) + ' %)';
-  $('swap-total').textContent = bytes(d.swap.total);
-  setBar('swap-bar', s); setBadge('swap-badge', s);
+  $('swap-total').textContent = bytes(d.swap.total); setBar('swap-bar', s); setBadge('swap-badge', s);
 
-  // Disque
-  const k = d.disk.percent;
-  $('disk').innerHTML = k.toFixed(1) + '<small>%</small>';
-  setBar('disk-bar', k); setBadge('disk-badge', k);
+  $('disk').innerHTML = k.toFixed(1) + '<small>%</small>'; setBar('disk-bar', k); setBadge('disk-badge', k);
   $('disk-meta').textContent = `${bytes(d.disk.used)} utilisés sur ${bytes(d.disk.total)}`;
-  $('disk-used').textContent = bytes(d.disk.used);
-  $('disk-free').textContent = bytes(d.disk.total - d.disk.used);
-  $('disk-total').textContent = bytes(d.disk.total);
+  $('disk-used').textContent = bytes(d.disk.used); $('disk-free').textContent = bytes(d.disk.total - d.disk.used); $('disk-total').textContent = bytes(d.disk.total);
 
-  // Réseau
-  $('rx-kpi').textContent = rate(d.net.rx_bps);
-  $('tx-kpi').textContent = rate(d.net.tx_bps);
-  push(hist.rx, d.net.rx_bps); push(hist.tx, d.net.tx_bps);
-  spark('spark-rx', hist.rx); spark('spark-tx', hist.tx);
-  $('net-total').textContent = `Depuis le démarrage : ↓ ${bytes(d.net.rx_total)} reçus · ↑ ${bytes(d.net.tx_total)} envoyés`;
+  const rx = d.net.rx_bps, tx = d.net.tx_bps;
+  $('rx-kpi').textContent = rate(rx); $('tx-kpi').textContent = rate(tx);
+  push(hist.rx, rx); push(hist.tx, tx); spark('spark-rx', hist.rx); spark('spark-tx', hist.tx);
+  const a = track('rx', rx), b = track('tx', tx);
+  $('net-st').textContent = `Pic ↓ ${rate(a.max)} · ↑ ${rate(b.max)}`;
+  $('net-total').textContent = `Depuis le démarrage : ↓ ${bytes(d.net.rx_total)} reçus · ↑ ${bytes(d.net.tx_total)} envoyés — Moyenne de la session : ↓ ${rate(a.sum / a.n)} · ↑ ${rate(b.sum / b.n)}`;
 
-  // Températures
   const temps = Object.entries(d.temps || {});
   $('temps').innerHTML = temps.length
-    ? temps.map(([n, v]) => `<div class="row"><span class="k">${esc(n)}</span><span class="v" style="color:${level(v) === 'crit' ? 'var(--crit)' : level(v) === 'warn' ? 'var(--warn)' : 'var(--cyan)'}">${v.toFixed(1)} °C</span></div>`).join('')
+    ? temps.map(([n, v]) => R(esc(n), `<span style="color:${level(v) === 'crit' ? 'var(--crit)' : level(v) === 'warn' ? 'var(--warn)' : 'var(--cyan)'}">${v.toFixed(1)} °C</span>`)).join('')
     : '<div class="empty">Ce VPS ne fournit pas de capteur de température (serveur virtuel).</div>';
 
-  // GPU
-  $('gpus').innerHTML = gpuCards(d.gpus);
+  $('gpus').innerHTML = (d.gpus || []).map(g => {
+    const v = g.mem_total ? 100 * g.mem_used / g.mem_total : 0, l = level(g.util);
+    return card('gpu', 'Carte graphique', esc(g.name), `<span class="badge ${l}">${LABEL[l]}</span>`,
+      `<div class="value">${g.util.toFixed(0)}<small>%</small></div><div class="bar"><i class="${cls(g.util)}" style="width:${Math.min(g.util, 100)}%"></i></div>` +
+      R('Mémoire vidéo (VRAM)', `${g.mem_used.toFixed(0)} / ${g.mem_total.toFixed(0)} Mo (${v.toFixed(0)} %)`) + R('Température', g.temp.toFixed(0) + ' °C'));
+  }).join('');
 
-  // Processus
-  const total = d.ram.total;
-  $('procs').innerHTML = (d.processes || []).length
-    ? d.processes.map(p => `
-      <tr>
-        <td>${esc(p.name)}</td>
-        <td>${p.pid}</td>
-        <td>${bytes(p.mem / 100 * total)}</td>
-        <td><div class="mini"><i style="display:block;height:100%;width:${Math.min(p.mem * 4, 100)}%;background:linear-gradient(90deg,#1d4ed8,#38bdf8)"></i></div></td>
-      </tr>`).join('')
-    : '<tr><td colspan="4" class="empty">Aucun programme à afficher.</td></tr>';
+  // Informations système (les lignes absentes de l'API sont simplement masquées)
+  $('sys').innerHTML = [
+    ['Nom du serveur', d.hostname], ['Système', d.os], ['Noyau', d.kernel], ['Adresse IP', d.ip],
+    ['Processeur', d.cpu.model], ['Fréquence', d.cpu.freq && d.cpu.freq.toFixed(0) + ' MHz'], ['Cœurs', cores],
+    ['Processus actifs', d.proc_count], ['Mémoire cache', d.ram.cached && bytes(d.ram.cached)],
+    ['Sessions ouvertes', d.users && d.users.length], ['Démarré le', new Date(Date.now() - d.uptime_s * 1000).toLocaleString('fr-FR')]
+  ].filter(x => x[1] != null && x[1] !== '').map(x => R(x[0], esc(x[1]))).join('');
 
-  // Bannière de santé
+  watch('CPU', c); watch('RAM', r); watch('Disque', k);
+
   const issues = [];
   if (c >= 85) issues.push('processeur très sollicité'); else if (c >= 60) issues.push('processeur chargé');
   if (r >= 85) issues.push('mémoire presque pleine'); else if (r >= 60) issues.push('mémoire élevée');
   if (k >= 85) issues.push('disque presque plein'); else if (k >= 60) issues.push('disque bien rempli');
   if (s >= 60) issues.push('swap utilisé');
+  if (per >= 1) issues.push('charge élevée');
   temps.forEach(([n, v]) => { if (v >= 85) issues.push(n + ' trop chaud'); });
   (d.gpus || []).forEach(g => { if (g.util >= 85) issues.push('GPU très sollicité'); });
-
-  const crit = issues.some(x => /très|presque|trop chaud/.test(x));
-  const h = $('health');
+  const crit = issues.some(x => /très|presque|trop chaud/.test(x)), h = $('health');
   h.className = 'health' + (issues.length ? (crit ? ' crit' : ' warn') : '');
   $('health-title').textContent = !issues.length ? 'Serveur en bonne santé' : crit ? 'Attention, serveur sous forte charge' : 'Serveur fonctionnel, à surveiller';
   $('health-text').textContent = !issues.length ? 'Tous les indicateurs sont dans les valeurs normales.' : 'Points à surveiller : ' + issues.join(', ') + '.';
@@ -405,21 +292,86 @@ function render(d) {
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
 }
 
-async function tick() {
-  try {
-    const res = await fetch('/api/metrics', { cache: 'no-store' });
-    if (!res.ok) throw new Error(res.status);
-    render(await res.json());
-    $('dot').classList.remove('off');
-    $('state').textContent = 'En direct';
-  } catch (e) {
-    $('dot').classList.add('off');
-    $('state').textContent = 'Hors ligne';
-  }
+// ---------- Modules optionnels : apparaissent seulement si l'API fournit les champs ----------
+function extra(d) {
+  const L = (k, t, s, a, f, c) => a && a.length ? card(k, t, s, '', a.map(f).join(''), c) : '';
+  const pc = d.cpu.per_core;
+  $('extra').innerHTML =
+    (pc && pc.length ? card('cpu', 'Cœurs du processeur', 'Charge de chaque cœur', '', `<div class="cores">${pc.map((v, i) => `<div class="core"><span>C${i}</span><div class="mini"><i class="${cls(v)}" style="width:${Math.min(v, 100)}%"></i></div><b>${v.toFixed(0)} %</b></div>`).join('')}</div>`, 'span2') : '') +
+    L('disk', 'Disques et partitions', 'Points de montage', d.disks, p => `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px"><span class="k">${esc(p.mount)}${p.fs ? ' · ' + esc(p.fs) : ''}</span><span class="v">${bytes(p.used)} / ${bytes(p.total)} (${p.percent.toFixed(0)} %)</span></div><div class="bar" style="margin:6px 0 0"><i class="${cls(p.percent)}" style="width:${Math.min(p.percent, 100)}%"></i></div></div>`) +
+    (d.diskio ? card('disk', 'Activité du disque', 'Lecture et écriture', '', R('↓ Lecture', rate(d.diskio.read_bps)) + R('↑ Écriture', rate(d.diskio.write_bps))) : '') +
+    L('net', 'Interfaces réseau', 'Débit par interface', d.net.ifaces, i => R(esc(i.name) + (i.ip ? ' · ' + esc(i.ip) : ''), `↓ ${rate(i.rx_bps)} · ↑ ${rate(i.tx_bps)}`)) +
+    L('srv', 'Services', 'État des services suivis', d.services, s => { const on = s.active === true || s.active === 'active'; return R(esc(s.name), `<span class="badge ${on ? 'ok' : 'crit'}">${on ? 'Actif' : 'Arrêté'}</span>`); }) +
+    L('srv', 'Conteneurs Docker', 'Conteneurs en cours', d.docker, c => R(esc(c.name), esc(c.status || '') + (c.cpu != null ? ` · ${c.cpu.toFixed(1)} % CPU` : '') + (c.mem != null ? ' · ' + bytes(c.mem) : ''))) +
+    L('net', 'Ports en écoute', 'Services joignables', d.ports, p => R((p.proto || 'tcp').toUpperCase() + ' ' + p.port, esc(p.process || '—'))) +
+    L('info', 'Sessions ouvertes', 'Utilisateurs connectés', d.users, u => R(esc(u.name), esc(u.host || 'local') + (u.since ? ' · ' + esc(u.since) : '')));
 }
 
-tick();
-setInterval(tick, 2000);
+// ---------- Tableau des processus : tri et filtre ----------
+let sk = 'mem', sd = -1, filt = '', last = null;
+function procs(d) {
+  const P = d.processes || [], hasCpu = P.some(p => p.cpu != null), hasUser = P.some(p => p.user);
+  const f = P.filter(p => (p.name + ' ' + p.pid + ' ' + (p.user || '')).toLowerCase().includes(filt))
+    .sort((x, y) => (x[sk] > y[sk] ? 1 : x[sk] < y[sk] ? -1 : 0) * sd);
+  const H = [['name', 'Programme'], ['pid', 'PID'], hasUser && ['user', 'Utilisateur'], ['mem', 'Mémoire'], ['mem', 'Part de la RAM'], hasCpu && ['cpu', 'CPU']].filter(Boolean);
+  $('ph').innerHTML = H.map(([k, t]) => `<th data-k="${k}">${t}${k === sk ? (sd < 0 ? ' ▼' : ' ▲') : ''}</th>`).join('');
+  $('procs').innerHTML = f.length ? f.map(p => `<tr><td>${esc(p.name)}</td><td>${p.pid}</td>${hasUser ? `<td>${esc(p.user || '')}</td>` : ''}<td>${bytes(p.mem / 100 * d.ram.total)}</td><td><div class="mini"><i style="width:${Math.min(p.mem * 4, 100)}%"></i></div></td>${hasCpu ? `<td>${(p.cpu || 0).toFixed(1)} %</td>` : ''}</tr>`).join('')
+    : `<tr><td colspan="6" class="empty">${P.length ? 'Aucun résultat pour ce filtre.' : 'Aucun programme à afficher.'}</td></tr>`;
+  $('pcount').textContent = `${f.length} affiché(s) sur ${P.length}` + (d.proc_count ? ` · ${d.proc_count} processus au total` : '');
+}
+$('ph').onclick = e => { const k = e.target.dataset.k; if (!k) return; sd = k === sk ? -sd : (k === 'name' || k === 'user' ? 1 : -1); sk = k; if (last) procs(last); };
+$('filter').oninput = e => { filt = e.target.value.toLowerCase(); if (last) procs(last); };
+
+// ---------- Mode démo : ouvre la page avec ?demo pour tout voir sans serveur ----------
+const demo = /[?&]demo\b/.test(location.search); let tt = 0;
+function fake() {
+  tt++; const w = (a, b, p = 1) => a + (b - a) * (.5 + .5 * Math.sin(tt / (6 * p))) + Math.random() * 4;
+  return {
+    hostname: 'vps-demo', os: 'Ubuntu 24.04 LTS', kernel: '6.8.0-45-generic', ip: '203.0.113.10', uptime_s: 86400 * 12 + tt * 2, proc_count: 142,
+    cpu: { percent: Math.min(99, w(10, 70)), count: 4, model: 'AMD EPYC 7543', freq: 2800, load: [1.2, .9, .7], per_core: [0, 1, 2, 3].map(i => Math.min(99, w(5, 90, 1 + i / 2))) },
+    ram: { percent: w(40, 70, 2), used: 3.1e9, total: 8e9, cached: 1.2e9 }, swap: { percent: 12, used: 2.5e8, total: 2e9 }, disk: { percent: 47, used: 23.5e9, total: 50e9 },
+    net: { rx_bps: w(1e5, 2e6), tx_bps: w(5e4, 8e5), rx_total: 4.2e11, tx_total: 1.1e11, ifaces: [{ name: 'eth0', ip: '203.0.113.10', rx_bps: 1e6, tx_bps: 3e5 }] },
+    temps: {}, gpus: [],
+    processes: [['nginx', 812, 2.1, 3.2, 'www-data'], ['postgres', 1204, 4.8, 1.1, 'postgres'], ['node', 2210, 6.3, 9.4, 'app'], ['dockerd', 644, 1.9, .6, 'root'], ['sshd', 901, .3, 0, 'root']].map(p => ({ name: p[0], pid: p[1], mem: p[2], cpu: p[3], user: p[4] })),
+    disks: [{ mount: '/', fs: 'ext4', used: 23.5e9, total: 50e9, percent: 47 }, { mount: '/mnt/data', fs: 'ext4', used: 81e9, total: 100e9, percent: 81 }],
+    diskio: { read_bps: 2e5, write_bps: 9e5 },
+    services: [{ name: 'nginx', active: true }, { name: 'postgresql', active: true }, { name: 'fail2ban', active: false }],
+    docker: [{ name: 'web', status: 'Up 3 days', cpu: 1.4, mem: 2.1e8 }],
+    ports: [{ port: 22, proto: 'tcp', process: 'sshd' }, { port: 443, proto: 'tcp', process: 'nginx' }],
+    users: [{ name: 'root', host: '198.51.100.7', since: '09:12' }]
+  };
+}
+
+// ---------- Boucle de mise à jour ----------
+let paused = false, freq = 2000, timer, up = null;
+async function tick() {
+  const t = performance.now();
+  try {
+    let d;
+    if (demo) d = fake();
+    else { const res = await fetch('/api/metrics', { cache: 'no-store' }); if (!res.ok) throw new Error(res.status); d = await res.json(); }
+    $('lat').textContent = demo ? 'démo' : Math.round(performance.now() - t) + ' ms';
+    last = d; render(d); extra(d); procs(d);
+    $('dot').classList.remove('off'); $('state').textContent = paused ? 'En pause' : demo ? 'Mode démo' : 'En direct';
+    if (up === null) log('Panneau connecté à ' + d.hostname, 'info'); else if (up === false) log('Connexion rétablie', 'ok');
+    up = true;
+  } catch (e) {
+    $('dot').classList.add('off'); $('state').textContent = 'Hors ligne'; $('lat').textContent = '— ms';
+    if (up !== false) log('Connexion au serveur perdue', 'crit');
+    up = false;
+  }
+}
+const sched = () => {
+  clearInterval(timer); timer = setInterval(() => { if (!paused) tick(); }, freq);
+  $('foot').textContent = `MISE À JOUR AUTOMATIQUE TOUTES LES ${freq / 1000} SECONDES`;
+  document.querySelectorAll('.hs').forEach(el => el.textContent = `Les ${N * freq / 60000} dernières minutes`);
+};
+$('every').onchange = e => { freq = +e.target.value; Object.values(hist).forEach(a => a.length = 0); sched(); };
+$('pause').onclick = () => {
+  paused = !paused; $('pause').textContent = paused ? '▶ Reprendre' : '⏸ Pause';
+  if (paused) $('state').textContent = 'En pause'; else tick();
+};
+sched(); tick();
 </script>
 </body>
 </html>
